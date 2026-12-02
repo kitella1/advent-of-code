@@ -6,7 +6,19 @@ fs.readFile("./input.txt", "utf-8", (err, data) => {
   }
 
   const startingWaypoint = "r";
-  const robotPath = startingWaypoint + data;
+  const sortOrder = ["r", "v", "b", "g", "y", "o"];
+  let sortingOrderMap = {};
+  for (let i = 0; i < sortOrder.length; i++) {
+    sortingOrderMap[sortOrder[i]] = i;
+  }
+  const sortedData = data
+    .split("")
+    .sort((a, b) => {
+      return sortingOrderMap[a] - sortingOrderMap[b];
+    })
+    .join()
+    .replaceAll(",", "");
+  const robotPath = startingWaypoint + sortedData;
   const totalNumberOfCommands = robotPath.length;
   let distanceTravelled = 0;
 
