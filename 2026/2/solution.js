@@ -16,14 +16,6 @@ fs.readFile("./input.txt", "utf-8", (err, data) => {
     const splitString = originalWaypoints.split(currentWaypoint);
     const newOrder = currentWaypoint + splitString[1] + splitString[0]; // Puts all waypoints behind the current one next in the queue
     const distanceToTravel = newOrder.indexOf(nextWaypoint);
-
-    console.log(
-      currentWaypoint,
-      " > ",
-      nextWaypoint,
-      " = ",
-      distanceToTravel === 0 ? 6 : distanceToTravel,
-    );
     return distanceToTravel === 0 ? 6 : distanceToTravel;
   }
 
