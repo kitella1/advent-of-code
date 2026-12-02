@@ -1,11 +1,12 @@
 const fs = require("node:fs");
 
-fs.readFile("./input.test.txt", "utf-8", (err, data) => {
+fs.readFile("./input.txt", "utf-8", (err, data) => {
   if (err) {
     console.error("Error reading file: ", err.message);
   }
 
-  const robotPath = data;
+  const startingWaypoint = "r";
+  const robotPath = startingWaypoint + data;
   const totalNumberOfCommands = robotPath.length;
   let distanceTravelled = 0;
 
@@ -26,7 +27,6 @@ fs.readFile("./input.test.txt", "utf-8", (err, data) => {
     return distanceToTravel === 0 ? 6 : distanceToTravel;
   }
 
-  // ROBOT ALWAYS STARTS FROM R, NOT THE FIRST WAYPOINT OF INPUT
   for (let i = 0; i < totalNumberOfCommands - 1; i++) {
     const currentWaypoint = robotPath.charAt(i);
     const nextWaypoint = robotPath.charAt(i + 1);
